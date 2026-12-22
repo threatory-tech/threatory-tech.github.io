@@ -3,7 +3,8 @@
 import { useEffect } from 'react'
 import Lenis from 'lenis'
 
-export const HEADER_OFFSET = -80
+// Sections carry scroll-margin-top for the fixed header; Lenis honours it, so no extra offset.
+export const HEADER_OFFSET = 0
 
 let lenis: Lenis | null = null
 
