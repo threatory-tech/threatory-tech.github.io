@@ -30,3 +30,25 @@ test('footer contains © current year and site email', () => {
   assert.ok(footer.includes(`© ${new Date().getFullYear()}`), 'missing year')
   assert.ok(footer.includes('contact@threatory.com'), 'missing email')
 })
+
+const serviceCount = (content.match(/^  \{\n    id: '/gm) ?? []).length
+
+test('every CQSafe step title appears', () => {
+  const section = html.match(/<section[^>]*id="products"[\s\S]*?<\/section>/)?.[0] ?? ''
+  for (const t of ['Discover', 'Assess', 'Migrate']) assert.ok(section.includes(t), `missing ${t}`)
+})
+
+test('services panel count equals services.length', () => {
+  assert.ok(serviceCount >= 2, 'expected at least two services in content.ts')
+  assert.equal((html.match(/data-service="/g) ?? []).length, serviceCount)
+  for (const t of ['Penetration testing', 'Security training']) assert.ok(text.includes(t))
+})
+
+test('every approach step title appears', () => {
+  const section = html.match(/<section[^>]*id="approach"[\s\S]*?<\/section>/)?.[0] ?? ''
+  for (const t of ['Scope', 'Test', 'Report', 'Retest']) assert.ok(section.includes(t), `missing ${t}`)
+})
+
+test('early access CTA links to #contact', () => {
+  assert.match(html, /<a[^>]*href="#contact"[^>]*>[^<]*(R|r)equest early access/)
+})

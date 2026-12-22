@@ -1,0 +1,182 @@
+'use client'
+
+import { useRef, useState } from 'react'
+import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform } from 'motion/react'
+import { ArrowRight } from 'lucide-react'
+import { Reveal } from './reveal'
+import { scrollToY } from './smooth-scroll'
+import { cqsafeSteps, type CqsafeStep, type Verdict } from '@/lib/content'
+
+const verdictLabel: Record<Verdict, string> = {
+  approved: 'Approved',
+  deprecated: 'Deprecated',
+  vulnerable: 'Quantum-vulnerable',
+}
+
+const verdictStyle: Record<Verdict, string> = {
+  approved: 'border-signal/40 bg-signal/10 text-signal',
+  deprecated: 'border-alert/40 text-alert',
+  vulnerable: 'border-alert/50 bg-alert/15 text-alert',
+}
+
+function Panel({ step }: { step: CqsafeStep }) {
+  return (
+    <div className="overflow-hidden rounded-2xl border border-line bg-deep shadow-[0_40px_120px_-40px_rgba(61,224,200,0.18)]">
+      <div className="flex items-center justify-between border-b border-line px-5 py-3.5">
+        <span className="font-display text-sm font-medium text-paper">CQSafe</span>
+        <span className="text-sm text-mist">{step.title}</span>
+      </div>
+      <ul className="divide-y divide-line/70">
+        {step.rows.map((row, i) => (
+          <motion.li
+            key={row.asset + i}
+            initial={{ opacity: 0, x: -12 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, delay: 0.08 * i, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-5 py-4"
+          >
+            <span className="min-w-0">
+              <span className="block truncate text-[0.95rem] text-paper">{row.asset}</span>
+              <span className="block text-sm text-mist">{row.detail}</span>
+            </span>
+            {row.verdict && (
+              <span className={`rounded-full border px-2.5 py-0.5 text-[0.8rem] ${verdictStyle[row.verdict]}`}>
+                {verdictLabel[row.verdict]}
+              </span>
+            )}
+            {row.target && (
+              <span className="flex items-center gap-2 text-[0.9rem] text-signal">
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <span className="sr-only">migrate to</span>
+                {row.target}
+              </span>
+            )}
+          </motion.li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+export function Cqsafe() {
+  const storyRef = useRef<HTMLDivElement>(null)
+  const [active, setActive] = useState(0)
+  const { scrollYProgress } = useScroll({ target: storyRef, offset: ['start start', 'end end'] })
+  const fill = useTransform(scrollYProgress, [0.02, 0.98], [0, 1])
+
+  useMotionValueEvent(scrollYProgress, 'change', (p) => {
+    setActive(Math.min(cqsafeSteps.length - 1, Math.max(0, Math.floor(p * cqsafeSteps.length))))
+  })
+
+  const goTo = (i: number) => {
+    const el = storyRef.current
+    if (!el) return
+    const top = el.getBoundingClientRect().top + window.scrollY
+    const range = el.offsetHeight - window.innerHeight
+    scrollToY(top + range * ((i + 0.5) / cqsafeSteps.length))
+  }
+
+  return (
+    <section id="products" className="relative border-t border-line">
+      <div className="mx-auto max-w-7xl px-5 pt-24 sm:px-8 md:pt-32">
+        <Reveal className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:items-end">
+          <div>
+            <p className="flex items-center gap-3 font-display text-xl font-medium text-paper">
+              CQSafe
+              <span className="rounded-full border border-signal/40 px-2.5 py-0.5 font-sans text-[0.8rem] font-normal text-signal">
+                In development
+              </span>
+            </p>
+            <h2 className="mt-5 max-w-[18ch] text-[clamp(2.2rem,4.6vw,3.9rem)] font-semibold leading-[1.02] tracking-[-0.03em]">
+              Get your cryptography ready for quantum computers.
+            </h2>
+          </div>
+          <div className="max-w-[48ch]">
+            <p className="text-lg leading-relaxed text-mist">
+              Quantum computers will break the public-key encryption most systems rely on today. CQSafe shows you where
+              that encryption lives and helps you replace it, one system at a time.
+            </p>
+            <a
+              href="#contact"
+              className="mt-7 inline-block rounded-full border border-line px-6 py-3 font-medium text-paper transition-colors hover:border-signal hover:text-signal"
+            >
+              Request early access
+            </a>
+          </div>
+        </Reveal>
+      </div>
+
+      {/* Small screens: steps stacked */}
+      <ol className="mx-auto max-w-7xl space-y-16 px-5 py-20 sm:px-8 lg:hidden">
+        {cqsafeSteps.map((step, i) => (
+          <Reveal as="li" key={step.title}>
+            <h3 className="flex items-baseline gap-3 text-2xl font-medium">
+              <span className="text-base text-signal">{i + 1}</span>
+              {step.title}
+            </h3>
+            <p className="mt-3 max-w-[56ch] text-mist">{step.body}</p>
+            <div className="mt-6">
+              <Panel step={step} />
+            </div>
+          </Reveal>
+        ))}
+      </ol>
+
+      {/* Large screens: pinned story driven by scroll */}
+      <div ref={storyRef} className="relative hidden lg:block" style={{ height: `${cqsafeSteps.length * 85 + 40}vh` }}>
+        <div className="sticky top-0 flex h-screen items-center">
+          <div className="mx-auto grid w-full max-w-7xl grid-cols-[1fr_1.15fr] items-center gap-20 px-8">
+            <div className="relative pl-8">
+              <div className="absolute bottom-2 left-0 top-2 w-px bg-line" />
+              <motion.div style={{ scaleY: fill }} className="absolute bottom-2 left-0 top-2 w-px origin-top bg-signal" />
+              <ol className="space-y-10">
+                {cqsafeSteps.map((step, i) => (
+                  <li key={step.title}>
+                    <h3 className="text-[1.9rem] font-medium tracking-[-0.02em]">
+                      <button
+                        type="button"
+                        onClick={() => goTo(i)}
+                        aria-current={active === i ? 'step' : undefined}
+                        className={`flex items-baseline gap-3 text-left transition-colors duration-500 ${
+                          active === i ? 'text-paper' : 'text-mist/50 hover:text-mist'
+                        }`}
+                      >
+                        <span className={`text-base transition-colors duration-500 ${active === i ? 'text-signal' : ''}`}>
+                          {i + 1}
+                        </span>
+                        {step.title}
+                      </button>
+                    </h3>
+                    <motion.div
+                      initial={false}
+                      animate={{ height: active === i ? 'auto' : 0, opacity: active === i ? 1 : 0 }}
+                      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <p className="max-w-[44ch] pt-3 text-[1.05rem] leading-relaxed text-mist">{step.body}</p>
+                    </motion.div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="relative">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={active}
+                  initial={{ opacity: 0, y: 24, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -24, scale: 0.98 }}
+                  transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <Panel step={cqsafeSteps[active]} />
+                </motion.div>
+              </AnimatePresence>
+              <p className="mt-4 text-sm text-mist/70">Illustrative example of CQSafe findings.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

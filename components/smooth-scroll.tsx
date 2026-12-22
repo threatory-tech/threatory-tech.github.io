@@ -16,6 +16,12 @@ export function scrollToHash(hash: string) {
   history.replaceState(null, '', hash)
 }
 
+/** Scroll to an absolute page position, smoothly when Lenis is running. */
+export function scrollToY(y: number) {
+  if (lenis) lenis.scrollTo(y)
+  else window.scrollTo({ top: y })
+}
+
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')

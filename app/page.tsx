@@ -1,5 +1,8 @@
 import { SiteHeader } from '@/components/site-header'
 import { Hero } from '@/components/hero'
+import { Cqsafe } from '@/components/cqsafe'
+import { Services } from '@/components/services'
+import { Approach } from '@/components/approach'
 import { SiteFooter } from '@/components/site-footer'
 
 export default function Home() {
@@ -8,6 +11,9 @@ export default function Home() {
       <SiteHeader />
       <main>
         <Hero />
+        <Cqsafe />
+        <Services />
+        <Approach />
       </main>
       <SiteFooter />
     </>
