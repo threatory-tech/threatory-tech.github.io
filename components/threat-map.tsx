@@ -41,6 +41,7 @@ export function ThreatMap({ className }: { className?: string }) {
     let h = 0
     let raf = 0
     let visible = true
+    let onScreen = true
     let start = performance.now()
     let lastPass = -1
     const pointer = { x: -9999, y: -9999 }
@@ -153,7 +154,8 @@ export function ThreatMap({ className }: { className?: string }) {
 
     const io = new IntersectionObserver(([e]) => {
       const was = visible
-      visible = e.isIntersecting && !document.hidden
+      onScreen = e.isIntersecting
+      visible = onScreen && !document.hidden
       if (visible && !was && !reduce) {
         cancelAnimationFrame(raf)
         raf = requestAnimationFrame(draw)
@@ -162,8 +164,9 @@ export function ThreatMap({ className }: { className?: string }) {
     io.observe(canvas)
 
     const onVis = () => {
-      visible = !document.hidden
-      if (visible && !reduce) {
+      const was = visible
+      visible = onScreen && !document.hidden
+      if (visible && !was && !reduce) {
         cancelAnimationFrame(raf)
         raf = requestAnimationFrame(draw)
       }

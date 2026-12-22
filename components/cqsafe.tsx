@@ -28,12 +28,10 @@ function Panel({ step }: { step: CqsafeStep }) {
       </div>
       <ul className="divide-y divide-line/70">
         {step.rows.map((row, i) => (
-          <motion.li
+          <li
             key={row.asset + i}
-            initial={{ opacity: 0, x: -12 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.08 * i, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-5 py-4"
+            style={{ '--d': `${80 * i}ms` } as React.CSSProperties}
+            className="row-in flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-5 py-4"
           >
             <span className="min-w-0">
               <span className="block truncate text-[0.95rem] text-paper">{row.asset}</span>
@@ -51,7 +49,7 @@ function Panel({ step }: { step: CqsafeStep }) {
                 {row.target}
               </span>
             )}
-          </motion.li>
+          </li>
         ))}
       </ul>
     </div>
@@ -147,21 +145,20 @@ export function Cqsafe() {
                         {step.title}
                       </button>
                     </h3>
-                    <motion.div
-                      initial={false}
-                      animate={{ height: active === i ? 'auto' : 0, opacity: active === i ? 1 : 0 }}
-                      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                      className="overflow-hidden"
+                    <div
+                      className={`grid transition-[grid-template-rows,opacity] duration-700 ease-out-expo ${
+                        active === i ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                      }`}
                     >
-                      <p className="max-w-[44ch] pt-3 text-[1.05rem] leading-relaxed text-mist">{step.body}</p>
-                    </motion.div>
+                      <p className="max-w-[44ch] overflow-hidden pt-3 text-[1.05rem] leading-relaxed text-mist">{step.body}</p>
+                    </div>
                   </li>
                 ))}
               </ol>
             </div>
 
             <div className="relative">
-              <AnimatePresence mode="wait">
+              <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={active}
                   initial={{ opacity: 0, y: 24, scale: 0.98 }}

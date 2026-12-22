@@ -19,10 +19,6 @@ export const viewport: Viewport = { themeColor: '#070b14', colorScheme: 'dark' }
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
-      <head>
-        {/* Marks that JS is running, so scroll reveals may hide content until it scrolls in. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-      </head>
       <body>
         <SmoothScroll>{children}</SmoothScroll>
       </body>

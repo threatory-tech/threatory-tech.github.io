@@ -105,7 +105,7 @@ export const services: Service[] = [
     id: 'security-training',
     title: 'Security training',
     summary:
-      'Practical courses for developers, IT teams and everyone else, taught by people who do this work every day.',
+      'Practical, hands-on courses for developers, IT teams and everyone else in your organisation.',
     points: [
       'Secure coding for developers',
       'Hands-on offensive security labs',
@@ -118,7 +118,7 @@ export const services: Service[] = [
 
 export const approachSteps = [
   { title: 'Scope', body: 'We agree what is in scope, the rules of engagement, and what a good outcome looks like for you.' },
-  { title: 'Test', body: 'We test by hand and with tooling, and call you straight away if we find something critical.' },
+  { title: 'Test', body: 'We test by hand and with tooling, and flag anything critical as soon as we find it.' },
   { title: 'Report', body: 'You get findings ranked by real-world risk, each with evidence and clear steps to fix it.' },
   { title: 'Retest', body: 'Once you have made fixes, we test again and confirm the gaps are closed.' },
 ]

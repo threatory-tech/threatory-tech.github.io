@@ -82,3 +82,19 @@ test('headings are not hidden by inline opacity:0', () => {
 test('CTA band invites people to get in touch', () => {
   assert.ok(text.includes('Find your weaknesses before attackers do'))
 })
+
+test('no content is hidden by inline opacity in the static HTML', () => {
+  const hidden = [...html.matchAll(/<(\w+)[^>]*style="[^"]*opacity:\s*0(\.0+\d*)?(?![.\d1-9])[^"]*"/g)].map((m) => m[0].slice(0, 120))
+  assert.deepEqual(hidden, [])
+})
+
+test('the js class is added after hydration, not by an inline script', () => {
+  assert.ok(!html.includes("classList.add('js')"), 'inline script hides reveal content before the bundle runs')
+  const src = readFileSync(new URL('../components/smooth-scroll.tsx', import.meta.url), 'utf8')
+  assert.match(src, /classList\.add\('js'\)/)
+})
+
+test('motion animations follow the reduced-motion setting', () => {
+  const src = readFileSync(new URL('../components/smooth-scroll.tsx', import.meta.url), 'utf8')
+  assert.match(src, /<MotionConfig reducedMotion="user">/)
+})

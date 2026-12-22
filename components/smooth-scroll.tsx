@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react'
 import Lenis from 'lenis'
+import { MotionConfig } from 'motion/react'
 
 // Sections carry scroll-margin-top for the fixed header; Lenis honours it, so no extra offset.
 export const HEADER_OFFSET = 0
@@ -25,6 +26,8 @@ export function scrollToY(y: number) {
 
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
   useEffect(() => {
+    // Set only once the bundle runs, so scroll reveals never hide content that JS cannot reveal.
+    document.documentElement.classList.add('js')
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (reduce.matches) return
 
@@ -47,5 +50,5 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
     }
   }, [])
 
-  return <>{children}</>
+  return <MotionConfig reducedMotion="user">{children}</MotionConfig>
 }
