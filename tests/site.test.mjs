@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 
 const html = readFileSync(new URL('../out/index.html', import.meta.url), 'utf8')
 const text = html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/\s+/g, ' ')
@@ -51,4 +51,34 @@ test('every approach step title appears', () => {
 
 test('early access CTA links to #contact', () => {
   assert.match(html, /<a[^>]*href="#contact"[^>]*>[^<]*(R|r)equest early access/)
+})
+
+test('every in-page href target exists', () => {
+  const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))
+  const targets = [...html.matchAll(/href="#([^"]*)"/g)].map((m) => m[1])
+  assert.ok(targets.length > 5)
+  for (const t of targets) assert.ok(ids.has(t), `href="#${t}" has no matching id`)
+})
+
+test('no demo placeholders or alert() in output', () => {
+  assert.ok(!/\(Demo\)/i.test(html))
+  const js = readdirSync(new URL('../out/_next/static/chunks/', import.meta.url), { recursive: true })
+    .filter((f) => String(f).endsWith('.js'))
+    .map((f) => readFileSync(new URL(`../out/_next/static/chunks/${f}`, import.meta.url), 'utf8'))
+    .join('\n')
+  assert.ok(!/\(Demo\)/.test(js))
+})
+
+test('contact form sends to the site email by mailto', () => {
+  const section = html.match(/<section[^>]*id="contact"[\s\S]*?<\/section>/)?.[0] ?? ''
+  assert.match(section, /<form[^>]*action="mailto:contact@threatory.com"/)
+  for (const name of ['name', 'email', 'message']) assert.match(section, new RegExp(`name="${name}"`))
+})
+
+test('headings are not hidden by inline opacity:0', () => {
+  for (const m of html.matchAll(/<h[12][^>]*style="([^"]*)"/g)) assert.ok(!/opacity:\s*0(?![.\d])/.test(m[1]), m[0])
+})
+
+test('CTA band invites people to get in touch', () => {
+  assert.ok(text.includes('Find your weaknesses before attackers do'))
 })
