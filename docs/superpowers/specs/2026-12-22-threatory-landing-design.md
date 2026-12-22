@@ -51,6 +51,7 @@ mark + "Threatory" wordmark, built by us until a real logo exists.
 ## Constraints
 - GitHub Pages under `threatory-tech`, repo `threatory-tech.github.io` (user site), served at
   the root `https://threatory-tech.github.io/` — no `basePath`. Local folder: `threatory-website/`.
+- Custom domain `threatory.io` (added 2026-12-22): `public/CNAME`, DNS at Namecheap.
 - Static export only; no server features.
 
 ## Left to the builder

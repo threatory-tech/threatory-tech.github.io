@@ -1,6 +1,6 @@
 # Threatory Technologies website
 
-The company landing page, served at <https://threatory-tech.github.io/>.
+The company landing page, served at <https://threatory.io/> (GitHub Pages, custom domain set by `public/CNAME`).
 
 Built with Next.js (static export), Tailwind CSS, Motion and Lenis. Every push to `main` builds the site, runs the checks and publishes it to GitHub Pages.
 

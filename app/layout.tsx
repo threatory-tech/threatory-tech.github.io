@@ -8,7 +8,7 @@ const display = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-bric
 const body = Hanken_Grotesk({ subsets: ['latin'], variable: '--font-hanken', display: 'swap' })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://threatory-tech.github.io'),
+  metadataBase: new URL('https://threatory.io'),
   title: { default: `${site.name}: security products and offensive security`, template: `%s | ${site.short}` },
   description: site.description,
   openGraph: { title: site.name, description: site.description, url: '/', siteName: site.name, type: 'website' },

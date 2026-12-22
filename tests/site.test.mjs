@@ -98,3 +98,8 @@ test('motion animations follow the reduced-motion setting', () => {
   const src = readFileSync(new URL('../components/smooth-scroll.tsx', import.meta.url), 'utf8')
   assert.match(src, /<MotionConfig reducedMotion="user">/)
 })
+
+test('publishes for the threatory.io custom domain', () => {
+  assert.equal(readFileSync(new URL('../out/CNAME', import.meta.url), 'utf8').trim(), 'threatory.io')
+  assert.match(html, /https:\/\/threatory\.io\//)
+})
