@@ -43,41 +43,74 @@ export const highlights = [
 
 export type Verdict = 'approved' | 'deprecated' | 'vulnerable'
 
+export type Tone = 'signal' | 'alert' | 'mist'
+
+export type CqsafeRow = {
+  asset: string
+  detail: string
+  verdict?: Verdict
+  target?: string
+  tag?: { label: string; tone: Tone }
+  progress?: number
+}
+
 export type CqsafeStep = {
   title: string
+  lead: string
   body: string
-  rows: { asset: string; detail: string; verdict?: Verdict; target?: string }[]
+  rows: CqsafeRow[]
+  code?: { file: string; removed: string[]; added: string[] }
+  footer?: string
 }
 
 export const cqsafeSteps: CqsafeStep[] = [
   {
     title: 'Discover',
-    body: 'Find the cryptography you run across source code, network services and hosts: algorithms, key sizes, certificates and protocols.',
+    lead: 'Find every place your organisation uses cryptography: in code, on the network and on servers.',
+    body: 'CQSafe scans your repositories, your public and internal endpoints, and your hosts through a lightweight agent. You get one inventory of every algorithm, key, certificate and crypto library, and you can export it as a standard CycloneDX cryptographic bill of materials (CBOM).',
     rows: [
-      { asset: 'payments-api:443', detail: 'TLS 1.2, RSA-2048 certificate' },
-      { asset: 'auth-service repo', detail: 'SHA-1 used in token signing' },
-      { asset: 'db-host-03', detail: 'SSH host key ECDSA P-256' },
-      { asset: 'legacy-vpn', detail: '3DES cipher suite enabled' },
+      { asset: 'payments-api', detail: 'RSA-2048 key exchange in checkout/tls.go:88', tag: { label: 'Code', tone: 'mist' } },
+      { asset: 'db-prod-03', detail: 'OpenSSL 1.1.1', tag: { label: 'Host', tone: 'mist' } },
+      { asset: 'vpn.example.com', detail: 'Offers no post-quantum key exchange', tag: { label: 'Endpoint', tone: 'mist' } },
+      { asset: 'infra/legacy', detail: 'Private key committed to the repository. Flagged, never stored.', tag: { label: 'Secret', tone: 'alert' } },
     ],
+    footer: 'Export as CycloneDX CBOM',
   },
   {
     title: 'Assess',
-    body: 'Score every finding against published standards. See what NIST approves, what it has deprecated, and what quantum computers or AI-assisted attacks put at risk.',
+    lead: 'See which findings matter, judged against the standards you have to meet.',
+    body: 'Each finding is checked against NIST, CNSA 2.0 and BSI guidance, with the source cited. Your own policies run as code, and risk is weighted by how exposed a system is and how long its data must stay secret.',
     rows: [
-      { asset: 'legacy-vpn', detail: '3DES', verdict: 'deprecated' },
-      { asset: 'auth-service repo', detail: 'SHA-1', verdict: 'deprecated' },
-      { asset: 'payments-api:443', detail: 'RSA-2048', verdict: 'vulnerable' },
-      { asset: 'db-host-03', detail: 'AES-256-GCM', verdict: 'approved' },
+      { asset: 'customer-portal', detail: 'ECDH P-256 key exchange', verdict: 'vulnerable' },
+      { asset: 'NIST IR 8547', detail: 'Disallowed after 2035', tag: { label: 'Standard', tone: 'mist' } },
+      { asset: 'Exposure', detail: 'Public-facing, holds 10-year records', tag: { label: 'High priority', tone: 'alert' } },
+      { asset: 'Policy: PQ by 2030', detail: 'This finding breaks your policy', tag: { label: 'Violation', tone: 'alert' } },
     ],
   },
   {
     title: 'Migrate',
-    body: 'Plan the move to post-quantum algorithms such as ML-KEM and ML-DSA, starting with the systems that matter most, and build in crypto-agility so the next change is easier.',
+    lead: 'Get the fix, not just the finding.',
+    body: 'For each weak algorithm, CQSafe gives a tested replacement recipe for your language and library, with code before and after. Your teams make every change themselves, and your AI coding assistant can pull the same guidance straight into the editor.',
     rows: [
-      { asset: 'payments-api:443', detail: 'RSA-2048', target: 'ML-KEM-768 hybrid' },
-      { asset: 'auth-service repo', detail: 'SHA-1', target: 'SHA-384' },
-      { asset: 'code signing', detail: 'ECDSA P-256', target: 'ML-DSA-65' },
-      { asset: 'legacy-vpn', detail: '3DES', target: 'AES-256-GCM' },
+      { asset: 'Finding #412', detail: 'RSA key exchange in Go crypto/tls', target: 'X25519 + ML-KEM-768' },
+      { asset: 'Recipe', detail: 'A 3-line config change', tag: { label: 'Tested on Go 1.24+', tone: 'signal' } },
+      { asset: 'In the editor', detail: '\u201cHow do I fix finding #412?\u201d', tag: { label: 'Recipe in place', tone: 'signal' } },
+    ],
+    code: {
+      file: 'checkout/tls.go',
+      removed: ['CipherSuites: []uint16{tls.TLS_RSA_WITH_AES_128_GCM_SHA256},'],
+      added: ['MinVersion: tls.VersionTLS13,', 'CurvePreferences: []tls.CurveID{tls.X25519MLKEM768},'],
+    },
+  },
+  {
+    title: 'Track',
+    lead: 'Prove progress to your board and your auditors, on schedule.',
+    body: 'Set milestones against regulatory deadlines and follow a readiness score as it changes. CQSafe forecasts whether you\u2019ll finish in time, keeps a risk register, and alerts you when something slips. Monthly reports and audit logs show the work was done.',
+    rows: [
+      { asset: 'External TLS hybrid by June 2027', detail: 'Forecast to finish in May (80% confidence)', progress: 64 },
+      { asset: 'Risk register', detail: '3 new risks this week', tag: { label: '+3', tone: 'alert' } },
+      { asset: 'api-gw', detail: 'A certificate expires in 21 days', tag: { label: 'Alert', tone: 'alert' } },
+      { asset: 'December report', detail: 'Audit log attached', tag: { label: 'Ready', tone: 'signal' } },
     ],
   },
 ]

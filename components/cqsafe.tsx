@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform }
 import { ArrowRight } from 'lucide-react'
 import { Reveal } from './reveal'
 import { scrollToY } from './smooth-scroll'
-import { cqsafeSteps, type CqsafeStep, type Verdict } from '@/lib/content'
+import { cqsafeSteps, type CqsafeStep, type Tone, type Verdict } from '@/lib/content'
 
 const verdictLabel: Record<Verdict, string> = {
   approved: 'Approved',
@@ -17,6 +17,12 @@ const verdictStyle: Record<Verdict, string> = {
   approved: 'border-signal/40 bg-signal/10 text-signal',
   deprecated: 'border-alert/40 text-alert',
   vulnerable: 'border-alert/50 bg-alert/15 text-alert',
+}
+
+const toneStyle: Record<Tone, string> = {
+  signal: 'border-signal/40 bg-signal/10 text-signal',
+  alert: 'border-alert/50 bg-alert/15 text-alert',
+  mist: 'border-line text-mist',
 }
 
 function Panel({ step }: { step: CqsafeStep }) {
@@ -49,9 +55,51 @@ function Panel({ step }: { step: CqsafeStep }) {
                 {row.target}
               </span>
             )}
+            {row.tag && (
+              <span className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[0.8rem] ${toneStyle[row.tag.tone]}`}>
+                {row.tag.label}
+              </span>
+            )}
+            {row.progress !== undefined && (
+              <span className="flex w-full items-center gap-3">
+                <span
+                  role="progressbar"
+                  aria-valuenow={row.progress}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-label={`${row.asset} progress`}
+                  className="h-1.5 flex-1 overflow-hidden rounded-full bg-line"
+                >
+                  <span className="block h-full rounded-full bg-signal" style={{ width: `${row.progress}%` }} />
+                </span>
+                <span className="text-sm tabular-nums text-paper">{row.progress}%</span>
+              </span>
+            )}
           </li>
         ))}
       </ul>
+      {step.code && (
+        <div className="overflow-x-auto border-t border-line bg-ink/60 px-5 py-4 font-mono text-[0.8rem] leading-relaxed">
+          <p className="mb-2 text-mist">{step.code.file}</p>
+          {step.code.removed.map((l) => (
+            <p key={l} className="whitespace-pre text-alert">
+              <span aria-hidden="true">- </span>
+              <span className="sr-only">Removed: </span>
+              {l}
+            </p>
+          ))}
+          {step.code.added.map((l) => (
+            <p key={l} className="whitespace-pre text-signal">
+              <span aria-hidden="true">+ </span>
+              <span className="sr-only">Added: </span>
+              {l}
+            </p>
+          ))}
+        </div>
+      )}
+      {step.footer && (
+        <p className="border-t border-line px-5 py-3 text-sm text-signal">{step.footer}</p>
+      )}
     </div>
   )
 }
@@ -118,7 +166,8 @@ export function Cqsafe() {
               <span className="text-base text-signal">{i + 1}</span>
               {step.title}
             </h3>
-            <p className="mt-3 max-w-[56ch] text-mist">{step.body}</p>
+            <p className="mt-3 max-w-[56ch] text-lg leading-snug text-paper">{step.lead}</p>
+            <p className="mt-3 max-w-[56ch] leading-relaxed text-mist">{step.body}</p>
             <div className="mt-6">
               <Panel step={step} />
             </div>
@@ -156,7 +205,10 @@ export function Cqsafe() {
                         active === i ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
                       }`}
                     >
-                      <p className="max-w-[44ch] overflow-hidden pt-3 text-[1.05rem] leading-relaxed text-mist">{step.body}</p>
+                      <div className="max-w-[46ch] overflow-hidden">
+                        <p className="pt-3 text-[1.1rem] leading-snug text-paper">{step.lead}</p>
+                        <p className="pt-3 leading-relaxed text-mist">{step.body}</p>
+                      </div>
                     </div>
                   </li>
                 ))}
@@ -175,7 +227,7 @@ export function Cqsafe() {
                   <Panel step={cqsafeSteps[active]} />
                 </motion.div>
               </AnimatePresence>
-              <p className="mt-4 text-sm text-mist/70">Illustrative example of CQSafe findings.</p>
+              <p className="mt-4 text-sm text-mist/70">Illustrative example.</p>
             </div>
           </div>
         </div>

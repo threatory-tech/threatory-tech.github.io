@@ -35,7 +35,23 @@ const serviceCount = (content.match(/^  \{\n    id: '/gm) ?? []).length
 
 test('every CQSafe step title appears', () => {
   const section = html.match(/<section[^>]*id="products"[\s\S]*?<\/section>/)?.[0] ?? ''
-  for (const t of ['Discover', 'Assess', 'Migrate']) assert.ok(section.includes(t), `missing ${t}`)
+  for (const t of ['Discover', 'Assess', 'Migrate', 'Track']) assert.ok(section.includes(t), `missing ${t}`)
+})
+
+test('CQSafe steps carry their lead lines and examples', () => {
+  const section = html.match(/<section[^>]*id="products"[\s\S]*?<\/section>/)?.[0] ?? ''
+  const t = section.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/\s+/g, ' ')
+  for (const s of [
+    'Find every place your organisation uses cryptography',
+    'CycloneDX cryptographic bill of materials',
+    'See which findings matter, judged against the standards you have to meet.',
+    'Get the fix, not just the finding.',
+    'Prove progress to your board and your auditors, on schedule.',
+    'checkout/tls.go:88',
+    'X25519 + ML-KEM-768',
+    'certificate expires in 21 days',
+  ])
+    assert.ok(t.includes(s), `missing ${s}`)
 })
 
 test('services panel count equals services.length', () => {
