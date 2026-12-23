@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react'
-import { BrainCircuit, ClipboardCheck, Crosshair, FileCode2, GraduationCap, ShieldCheck, Swords } from 'lucide-react'
+import { BrainCircuit, ClipboardCheck, Crosshair, FileCode2, GraduationCap, ShieldCheck, Swords, UserCog } from 'lucide-react'
 
 export const site = {
   name: 'Threatory Technologies',
@@ -176,6 +176,14 @@ export const services: Service[] = [
       'We help you build an information security management system that meets ISO/IEC 27001 and prepare you for certification.',
     points: ['Gap assessment against ISO 27001:2022', 'Risk assessment and Statement of Applicability', 'Policies and ISMS documentation', 'Internal audit and certification support'],
     icon: ShieldCheck,
+  },
+  {
+    id: 'virtual-ciso',
+    title: 'Virtual CISO',
+    summary:
+      'An experienced security leader on your team part-time, who sets your security strategy, manages risk and answers to your board and customers.',
+    points: ['Security strategy and roadmap', 'Risk management and reporting', 'Policy and compliance oversight', 'Customer security questionnaires', 'Incident response planning'],
+    icon: UserCog,
   },
   {
     id: 'security-awareness-training',

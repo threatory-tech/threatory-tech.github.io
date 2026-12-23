@@ -63,7 +63,7 @@ export function Services() {
               <ServicePanel service={s} />
             </Reveal>
           ))}
-          <Reveal className="h-full">
+          <Reveal className="h-full lg:col-span-2">
             <div className="flex h-full flex-col justify-center gap-5 rounded-3xl border border-dashed border-line px-7 py-8 sm:px-9">
               <p className="max-w-[52ch] text-mist">
                 More services are on the way. If you need something you do not see here, ask us.

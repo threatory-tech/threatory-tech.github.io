@@ -3,7 +3,6 @@ import { Hero } from '@/components/hero'
 import { Cqsafe } from '@/components/cqsafe'
 import { Services } from '@/components/services'
 import { Approach } from '@/components/approach'
-import { Clients } from '@/components/clients'
 import { CtaBand } from '@/components/cta-band'
 import { WhyContact } from '@/components/why-contact'
 import { SiteFooter } from '@/components/site-footer'
@@ -18,7 +17,6 @@ export default function Home() {
         <Services />
         <Approach />
         <CtaBand />
-        <Clients />
         <WhyContact />
       </main>
       <SiteFooter />

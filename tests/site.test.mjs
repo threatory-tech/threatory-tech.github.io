@@ -55,7 +55,7 @@ test('CQSafe steps carry their lead lines and examples', () => {
 })
 
 test('services panel count equals services.length', () => {
-  assert.equal(serviceCount, 7, 'expected seven services in content.ts')
+  assert.equal(serviceCount, 8, 'expected eight services in content.ts')
   assert.equal((html.match(/data-service="/g) ?? []).length, serviceCount)
   const section = html.match(/<section[^>]*id="services"[\s\S]*?<\/section>/)?.[0] ?? ''
   for (const t of [
@@ -65,6 +65,7 @@ test('services panel count equals services.length', () => {
     'Source code review',
     'SOC 2 compliance',
     'ISO 27001',
+    'Virtual CISO',
     'Security awareness training',
   ])
     assert.ok(section.includes(t), `missing service ${t}`)
@@ -169,21 +170,8 @@ test('research page nav points back to home-page sections', () => {
   assert.ok(!/href="#(products|services|approach|contact)"/.test(header), 'research header must not use bare hash links')
 })
 
-test('clients section shows each client logo and name before the contact section', () => {
-  const section = html.match(/<section[^>]*id="clients"[\s\S]*?<\/section>/)?.[0] ?? ''
-  assert.ok(section, 'missing #clients section')
-  for (const [name, file] of [
-    ['Condition Zebra', 'condition-zebra.png'],
-    ['Bharatiya Vidya Bhavan', 'bharatiya-vidya-bhavan.png'],
-    ['IIT Jammu', 'iit-jammu.png'],
-    ['WE HUB', 'we-hub.png'],
-  ]) {
-    assert.match(section, new RegExp(`<img[^>]*alt="${name}"[^>]*src="/clients/${file}"|<img[^>]*src="/clients/${file}"[^>]*alt="${name}"`), `missing logo for ${name}`)
-    assert.ok(section.replace(/<[^>]+>/g, ' ').includes(name), `missing name ${name}`)
-    assert.ok(readFileSync(new URL(`../out/clients/${file}`, import.meta.url)).length > 500, `missing file ${file}`)
-  }
-  assert.ok(html.indexOf('id="clients"') < html.indexOf('id="contact"'), 'clients must come before contact')
-  assert.ok(html.indexOf('Find your weaknesses') < html.indexOf('id="clients"'), 'clients must come after the CTA band')
+test('clients section is hidden for now', () => {
+  assert.ok(!html.includes('id="clients"'), 'clients section should not render')
 })
 
 test('footer shows the registered company details', () => {
