@@ -86,20 +86,26 @@ export function Cqsafe() {
               </span>
             </p>
             <h2 className="mt-5 max-w-[18ch] text-[clamp(2.2rem,4.6vw,3.9rem)] font-semibold leading-[1.02] tracking-[-0.03em]">
-              Get your cryptography ready for quantum computers.
+              Protect your cryptography from quantum computers and AI.
             </h2>
           </div>
           <div className="max-w-[48ch]">
             <p className="text-lg leading-relaxed text-mist">
-              Quantum computers will break the public-key encryption most systems rely on today. CQSafe shows you where
-              that encryption lives and helps you replace it, one system at a time.
+              Quantum computers will break the public-key encryption most systems rely on, and AI is already making
+              attacks on cryptography faster and cheaper. CQSafe shows you where your cryptography lives, how exposed it
+              is, and helps you replace it, one system at a time.
             </p>
-            <a
-              href="#contact"
-              className="mt-7 inline-block rounded-full border border-line px-6 py-3 font-medium text-paper transition-colors hover:border-signal hover:text-signal"
-            >
-              Request early access
-            </a>
+            <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
+              <a
+                href="#contact"
+                className="inline-block rounded-full border border-line px-6 py-3 font-medium text-paper transition-colors hover:border-signal hover:text-signal"
+              >
+                Request early access
+              </a>
+              <a href="/research/" className="font-medium text-signal underline-offset-4 hover:underline">
+                Why this matters
+              </a>
+            </div>
           </div>
         </Reveal>
       </div>

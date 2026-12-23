@@ -18,6 +18,7 @@ All copy lives in [`lib/content.ts`](lib/content.ts):
 
 - **Add a service:** add an entry to `services`. It gets its own panel automatically.
 - **Contact email:** `site.email` (`threatory@gmail.com`).
+- **Research page (`/research/`):** `threats` and `reading` in `lib/content.ts`. Each source has a title, publisher, year, one-line note and URL; links open in a new tab.
 - **CQSafe steps, approach steps, principles:** the arrays of the same names.
 
 The logo in `components/logo.tsx` and `app/icon.svg` is a placeholder until a real one exists.

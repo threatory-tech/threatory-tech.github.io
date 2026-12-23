@@ -20,7 +20,7 @@ test('header has nav links for each nav item', () => {
 })
 
 test('hero contains the three highlight tile titles', () => {
-  for (const t of ['Quantum-safe products', 'Offensive security', 'Compliance and training']) {
+  for (const t of ['Future-proof cryptography', 'Offensive security', 'Compliance and training']) {
     assert.ok(text.includes(t), `missing ${t}`)
   }
 })
@@ -112,4 +112,43 @@ test('motion animations follow the reduced-motion setting', () => {
 test('publishes for the threatory.io custom domain', () => {
   assert.equal(readFileSync(new URL('../out/CNAME', import.meta.url), 'utf8').trim(), 'threatory.io')
   assert.match(html, /https:\/\/threatory\.io\//)
+})
+
+test('CQSafe covers both quantum and AI threats and links to the research page', () => {
+  const section = html.match(/<section[^>]*id="products"[\s\S]*?<\/section>/)?.[0] ?? ''
+  const sectionText = section.replace(/<[^>]+>/g, ' ')
+  assert.match(sectionText, /quantum/i)
+  assert.match(sectionText, /\bAI\b/)
+  assert.match(section, /href="\/research\/"/)
+})
+
+const researchHtml = readFileSync(new URL('../out/research/index.html', import.meta.url), 'utf8')
+const researchText = researchHtml.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/\s+/g, ' ')
+
+test('header links to the research page', () => {
+  const header = html.match(/<header[\s\S]*?<\/header>/)?.[0] ?? ''
+  assert.match(header, /href="\/research\/"[^>]*>Research</)
+})
+
+test('research page explains the quantum and AI threats', () => {
+  assert.match(researchHtml, /<title>[^<]*Research[^<]*<\/title>/)
+  for (const t of ['The quantum threat', 'The AI threat']) assert.ok(researchText.includes(t), `missing ${t}`)
+})
+
+test('research page links out to sources in a new tab', () => {
+  const links = [...researchHtml.matchAll(/<a[^>]*href="(https?:[^"]+)"[^>]*>/g)]
+  const external = links.filter((m) => !m[1].startsWith('https://threatory.io'))
+  assert.ok(external.length >= 15, `expected at least 15 sources, found ${external.length}`)
+  for (const m of external) {
+    assert.match(m[0], /target="_blank"/, `${m[1]} should open in a new tab`)
+    assert.match(m[0], /rel="noopener noreferrer"/, `${m[1]} needs rel=noopener`)
+  }
+  for (const u of ['https://csrc.nist.gov/pubs/ir/8547/ipd', 'https://eprint.iacr.org/2022/1713', 'https://arxiv.org/abs/2505.15917'])
+    assert.ok(researchHtml.includes(u), `missing ${u}`)
+})
+
+test('research page nav points back to home-page sections', () => {
+  const header = researchHtml.match(/<header[\s\S]*?<\/header>/)?.[0] ?? ''
+  for (const h of ['/#products', '/#services', '/#contact']) assert.ok(header.includes(`href="${h}"`), `missing ${h}`)
+  assert.ok(!/href="#(products|services|approach|contact)"/.test(header), 'research header must not use bare hash links')
 })

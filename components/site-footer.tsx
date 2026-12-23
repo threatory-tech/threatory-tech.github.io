@@ -1,7 +1,7 @@
 import { Logo } from './logo'
-import { nav, site } from '@/lib/content'
+import { nav, sectionHref, site } from '@/lib/content'
 
-export function SiteFooter() {
+export function SiteFooter({ onHome = true }: { onHome?: boolean }) {
   return (
     <footer className="border-t border-line">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
@@ -10,11 +10,11 @@ export function SiteFooter() {
           <p className="mt-4 max-w-[36ch] text-mist">{site.tagline}</p>
         </div>
         <nav aria-label="Footer">
-          <h2 className="font-display text-sm font-medium text-paper">On this page</h2>
+          <h2 className="font-display text-sm font-medium text-paper">Explore</h2>
           <ul className="mt-4 space-y-2.5">
             {nav.map((item) => (
               <li key={item.href}>
-                <a href={item.href} className="text-mist transition-colors hover:text-paper">
+                <a href={sectionHref(item.href, onHome)} className="text-mist transition-colors hover:text-paper">
                   {item.label}
                 </a>
               </li>

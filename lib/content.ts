@@ -7,20 +7,26 @@ export const site = {
   email: 'threatory@gmail.com',
   tagline: 'Security products and offensive security services.',
   description:
-    'Threatory Technologies builds security products, including CQSafe for post-quantum readiness, and delivers penetration testing, red teaming, AI security, code review, compliance and security training.',
+    'Threatory Technologies builds security products, including CQSafe, which protects cryptography against quantum and AI-driven attacks, and delivers penetration testing, red teaming, AI security, code review, compliance and security training.',
 }
 
 export const nav = [
   { label: 'Products', href: '#products' },
   { label: 'Services', href: '#services' },
   { label: 'Approach', href: '#approach' },
+  { label: 'Research', href: '/research/' },
   { label: 'Contact', href: '#contact' },
 ]
 
+// Section links are bare hashes on the home page; on other pages they point back to it.
+export function sectionHref(href: string, onHome: boolean) {
+  return !onHome && href.startsWith('#') ? `/${href}` : href
+}
+
 export const highlights = [
   {
-    title: 'Quantum-safe products',
-    body: 'CQSafe finds the cryptography you run and gets it ready for quantum computers.',
+    title: 'Future-proof cryptography',
+    body: 'CQSafe finds the cryptography you run and gets it ready for quantum computers and AI-driven attacks.',
     href: '#products',
   },
   {
@@ -56,7 +62,7 @@ export const cqsafeSteps: CqsafeStep[] = [
   },
   {
     title: 'Assess',
-    body: 'Score every finding against published standards. See what NIST approves, what it has deprecated, and what a quantum computer would break.',
+    body: 'Score every finding against published standards. See what NIST approves, what it has deprecated, and what quantum computers or AI-assisted attacks put at risk.',
     rows: [
       { asset: 'legacy-vpn', detail: '3DES', verdict: 'deprecated' },
       { asset: 'auth-service repo', detail: 'SHA-1', verdict: 'deprecated' },
@@ -163,5 +169,224 @@ export const principles = [
   {
     title: 'Ready for what comes next',
     body: 'We are building for the quantum transition now, so your encryption does not become the weak point later.',
+  },
+]
+
+export type Source = { title: string; publisher: string; year: string; note: string; url: string }
+
+export type Threat = { title: string; summary: string; facts: { text: string; url: string }[] }
+
+export const threats: Threat[] = [
+  {
+    title: 'The quantum threat',
+    summary:
+      'A large enough quantum computer running Shor\u2019s algorithm would break RSA and elliptic-curve cryptography, the public-key encryption behind TLS, VPNs, code signing and most digital identity.',
+    facts: [
+      {
+        text: 'Attackers can record encrypted traffic today and decrypt it once a capable quantum computer exists. Anything that must stay secret for years is already at risk.',
+        url: 'https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography',
+      },
+      {
+        text: 'In 2025 Google estimated that RSA-2048 could be broken with fewer than a million noisy qubits, twenty times fewer than its 2019 estimate.',
+        url: 'https://security.googleblog.com/2025/05/tracking-cost-of-quantum-factori.html',
+      },
+      {
+        text: 'NIST published its first post-quantum standards in 2024 and proposes deprecating RSA and elliptic-curve algorithms after 2030 and disallowing them after 2035.',
+        url: 'https://csrc.nist.gov/pubs/ir/8547/ipd',
+      },
+    ],
+  },
+  {
+    title: 'The AI threat',
+    summary:
+      'AI does not need a quantum computer. It is already making attacks on cryptography, and on the code that implements it, faster, cheaper and available to far more attackers.',
+    facts: [
+      {
+        text: 'Deep-learning side-channel attacks have recovered secrets from a protected, fifth-order masked implementation of Kyber, the scheme standardised as ML-KEM.',
+        url: 'https://eprint.iacr.org/2022/1713',
+      },
+      {
+        text: 'Machine-learning models have recovered secrets from Learning With Errors, the problem behind lattice cryptography, in reduced research settings.',
+        url: 'https://arxiv.org/abs/2207.04785',
+      },
+      {
+        text: 'AI tools are finding real vulnerabilities in widely used code, including OpenSSL and the Linux kernel, the same code that carries your cryptography.',
+        url: 'https://security.googleblog.com/2024/11/leveling-up-fuzzing-finding-more.html',
+      },
+    ],
+  },
+]
+
+export const reading: { title: string; intro: string; sources: Source[] }[] = [
+  {
+    title: 'Post-quantum standards and deadlines',
+    intro: 'What governments and standards bodies require, and by when.',
+    sources: [
+      {
+        title: 'NIST releases first 3 finalized post-quantum encryption standards',
+        publisher: 'NIST',
+        year: '2024',
+        note: 'ML-KEM, ML-DSA and SLH-DSA become the first approved replacements for RSA and elliptic-curve cryptography.',
+        url: 'https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards',
+      },
+      {
+        title: 'IR 8547: Transition to post-quantum cryptography standards',
+        publisher: 'NIST',
+        year: '2024',
+        note: 'The proposed timeline to deprecate quantum-vulnerable algorithms after 2030 and disallow them after 2035.',
+        url: 'https://csrc.nist.gov/pubs/ir/8547/ipd',
+      },
+      {
+        title: 'NIST selects HQC as fifth algorithm for post-quantum encryption',
+        publisher: 'NIST',
+        year: '2025',
+        note: 'A backup to ML-KEM built on different mathematics, in case lattice schemes are weakened.',
+        url: 'https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption',
+      },
+      {
+        title: 'Quantum-readiness: migration to post-quantum cryptography',
+        publisher: 'CISA, NSA and NIST',
+        year: '2023',
+        note: 'Joint guidance on building a cryptographic inventory and planning the migration now.',
+        url: 'https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography',
+      },
+      {
+        title: 'Timelines for migration to post-quantum cryptography',
+        publisher: 'UK NCSC',
+        year: '2025',
+        note: 'Milestones for 2028, 2031 and 2035, with the inventory work starting first.',
+        url: 'https://www.ncsc.gov.uk/guidance/pqc-migration-timelines',
+      },
+      {
+        title: 'A coordinated implementation roadmap for the transition to post-quantum cryptography',
+        publisher: 'European Commission',
+        year: '2025',
+        note: 'The EU plan for member states to begin the transition by 2026 and protect critical infrastructure by 2030.',
+        url: 'https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography',
+      },
+    ],
+  },
+  {
+    title: 'Quantum computing research',
+    intro: 'The science behind the threat and how quickly it is moving.',
+    sources: [
+      {
+        title: 'Polynomial-time algorithms for prime factorization and discrete logarithms on a quantum computer',
+        publisher: 'Peter Shor',
+        year: '1994',
+        note: 'The algorithm that shows a quantum computer can break RSA and elliptic-curve cryptography.',
+        url: 'https://arxiv.org/abs/quant-ph/9508027',
+      },
+      {
+        title: 'How to factor 2048 bit RSA integers with less than a million noisy qubits',
+        publisher: 'Craig Gidney, Google Quantum AI',
+        year: '2025',
+        note: 'The research behind the latest, much lower estimate of what it takes to break RSA-2048.',
+        url: 'https://arxiv.org/abs/2505.15917',
+      },
+      {
+        title: 'Tracking the cost of quantum factoring',
+        publisher: 'Google Security Blog',
+        year: '2025',
+        note: 'A plain-language summary of how the estimated cost of breaking RSA keeps falling.',
+        url: 'https://security.googleblog.com/2025/05/tracking-cost-of-quantum-factori.html',
+      },
+      {
+        title: 'Quantum threat timeline report 2024',
+        publisher: 'Global Risk Institute',
+        year: '2024',
+        note: 'Leading quantum experts on how likely a cryptographically relevant quantum computer is within 5, 10 and 15 years.',
+        url: 'https://globalriskinstitute.org/publication/2024-quantum-threat-timeline-report/',
+      },
+      {
+        title: 'The state of the post-quantum Internet',
+        publisher: 'Cloudflare',
+        year: '2024',
+        note: 'How much real traffic is already protected by post-quantum key agreement, and what is still left to do.',
+        url: 'https://blog.cloudflare.com/pq-2024/',
+      },
+    ],
+  },
+  {
+    title: 'AI attacks on cryptography',
+    intro: 'Research where machine learning breaks keys, implementations and the problems cryptography relies on.',
+    sources: [
+      {
+        title: 'Breaking a fifth-order masked implementation of CRYSTALS-Kyber by copy-paste',
+        publisher: 'Dubrova, Ngo and G\u00e4rtner, IACR ePrint',
+        year: '2022',
+        note: 'Neural networks recover secret data from a heavily protected implementation of the post-quantum standard.',
+        url: 'https://eprint.iacr.org/2022/1713',
+      },
+      {
+        title: 'Deep learning techniques for side-channel analysis and the ASCAD database',
+        publisher: 'Benadjila et al., IACR ePrint',
+        year: '2018',
+        note: 'The study that made deep learning a standard tool for extracting keys from power measurements.',
+        url: 'https://eprint.iacr.org/2018/053',
+      },
+      {
+        title: 'SALSA: attacking lattice cryptography with transformers',
+        publisher: 'Wenger et al., Meta AI',
+        year: '2022',
+        note: 'A language model trained to recover secrets from Learning With Errors problems.',
+        url: 'https://arxiv.org/abs/2207.04785',
+      },
+      {
+        title: 'SALSA VERDE: a machine learning attack on Learning With Errors with sparse small secrets',
+        publisher: 'Li et al., Meta AI',
+        year: '2023',
+        note: 'A stronger version of the attack that reaches larger parameters than the original.',
+        url: 'https://arxiv.org/abs/2306.11641',
+      },
+    ],
+  },
+  {
+    title: 'AI and the wider threat',
+    intro: 'How AI is changing who can attack, and how fast.',
+    sources: [
+      {
+        title: 'Leveling up fuzzing: finding more vulnerabilities with AI',
+        publisher: 'Google Security Blog',
+        year: '2024',
+        note: 'AI-assisted fuzzing found 26 new vulnerabilities, including one in OpenSSL.',
+        url: 'https://security.googleblog.com/2024/11/leveling-up-fuzzing-finding-more.html',
+      },
+      {
+        title: 'From Naptime to Big Sleep: using large language models to catch vulnerabilities in real-world code',
+        publisher: 'Google Project Zero',
+        year: '2024',
+        note: 'An AI agent finds an exploitable bug in SQLite before it reaches a release.',
+        url: 'https://googleprojectzero.blogspot.com/2024/10/from-naptime-to-big-sleep.html',
+      },
+      {
+        title: 'How I used o3 to find CVE-2025-37899, a remote zero-day in the Linux kernel',
+        publisher: 'Sean Heelan',
+        year: '2025',
+        note: 'A security researcher uses an AI model to find a remotely reachable kernel vulnerability.',
+        url: 'https://sean.heelan.io/2025/05/22/how-i-used-o3-to-find-cve-2025-37899-a-remote-zeroday-vulnerability-in-the-linux-kernels-smb-implementation/',
+      },
+      {
+        title: 'Disrupting an AI-orchestrated cyber espionage campaign',
+        publisher: 'Anthropic',
+        year: '2025',
+        note: 'A state-sponsored group used AI agents to carry out most of an intrusion campaign with little human input.',
+        url: 'https://www.anthropic.com/news/disrupting-AI-espionage',
+      },
+      {
+        title: 'Impact of AI on cyber threat from now to 2027',
+        publisher: 'UK NCSC',
+        year: '2025',
+        note: 'The UK assessment that AI will make intrusions more effective and widen the gap between prepared and unprepared organisations.',
+        url: 'https://www.ncsc.gov.uk/report/impact-ai-cyber-threat-now-2027',
+      },
+      {
+        title: 'The near-term impact of AI on the cyber threat',
+        publisher: 'UK NCSC',
+        year: '2024',
+        note: 'Why AI will increase the volume and impact of cyber attacks over the next two years.',
+        url: 'https://www.ncsc.gov.uk/report/impact-of-ai-on-cyber-threat',
+      },
+    ],
   },
 ]

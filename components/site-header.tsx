@@ -4,9 +4,10 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Menu, X } from 'lucide-react'
 import { Logo } from './logo'
-import { nav } from '@/lib/content'
+import { nav, sectionHref } from '@/lib/content'
 
-export function SiteHeader() {
+export function SiteHeader({ onHome = true }: { onHome?: boolean }) {
+  const to = (href: string) => sectionHref(href, onHome)
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
 
@@ -33,20 +34,20 @@ export function SiteHeader() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
-        <a href="#top" aria-label="Threatory Technologies, back to top">
+        <a href={to('#top')} aria-label="Threatory Technologies, back to top">
           <Logo />
         </a>
 
         <nav aria-label="Main" className="hidden items-center gap-9 md:flex">
           {nav.map((item) => (
-            <a key={item.href} href={item.href} className="text-[0.95rem] text-mist transition-colors hover:text-paper">
+            <a key={item.href} href={to(item.href)} className="text-[0.95rem] text-mist transition-colors hover:text-paper">
               {item.label}
             </a>
           ))}
         </nav>
 
         <a
-          href="#contact"
+          href={to('#contact')}
           className="hidden rounded-full bg-paper px-5 py-2 text-[0.95rem] font-medium text-ink transition-colors hover:bg-signal md:inline-block"
         >
           Talk to us
@@ -79,7 +80,7 @@ export function SiteHeader() {
               {nav.map((item) => (
                 <a
                   key={item.href}
-                  href={item.href}
+                  href={to(item.href)}
                   onClick={() => setOpen(false)}
                   className="border-b border-line py-3 font-display text-2xl text-paper"
                 >
@@ -87,7 +88,7 @@ export function SiteHeader() {
                 </a>
               ))}
               <a
-                href="#contact"
+                href={to('#contact')}
                 onClick={() => setOpen(false)}
                 className="mt-5 rounded-full bg-paper px-5 py-3 text-center font-medium text-ink"
               >
