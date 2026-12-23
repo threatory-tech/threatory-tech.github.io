@@ -1,4 +1,4 @@
-import { Logo } from './logo'
+import { LogoMark } from './logo'
 import { nav, sectionHref, site } from '@/lib/content'
 
 export function SiteFooter({ onHome = true }: { onHome?: boolean }) {
@@ -6,10 +6,12 @@ export function SiteFooter({ onHome = true }: { onHome?: boolean }) {
     <footer className="border-t border-line">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <Logo />
+          <p className="flex items-center gap-2.5 font-display text-lg font-semibold tracking-[-0.015em] text-paper">
+            <LogoMark className="h-7 w-7 shrink-0" />
+            {site.legalName}
+          </p>
           <p className="mt-4 max-w-[36ch] text-mist">{site.tagline}</p>
           <address className="mt-6 space-y-1 text-sm not-italic leading-relaxed text-mist">
-            <p className="text-paper">{site.legalName}</p>
             <p>{`CIN: ${site.cin}`}</p>
             <p>{`Registered office: ${site.office}`}</p>
           </address>
