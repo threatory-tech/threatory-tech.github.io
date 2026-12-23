@@ -8,6 +8,11 @@ export function SiteFooter({ onHome = true }: { onHome?: boolean }) {
         <div>
           <Logo />
           <p className="mt-4 max-w-[36ch] text-mist">{site.tagline}</p>
+          <address className="mt-6 space-y-1 text-sm not-italic leading-relaxed text-mist">
+            <p className="text-paper">{site.legalName}</p>
+            <p>{`CIN: ${site.cin}`}</p>
+            <p>{`Registered office: ${site.office}`}</p>
+          </address>
         </div>
         <nav aria-label="Footer">
           <h2 className="font-display text-sm font-medium text-paper">Explore</h2>
@@ -38,16 +43,9 @@ export function SiteFooter({ onHome = true }: { onHome?: boolean }) {
         </div>
       </div>
       <div className="border-t border-line">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-sm text-mist sm:px-8 md:flex-row md:justify-between md:gap-8">
-          <p>{`© ${new Date().getFullYear()} ${site.legalName}. All rights reserved.`}</p>
-          <p>
-            {`CIN: ${site.cin}`}
-            <span className="mx-2 text-line" aria-hidden="true">
-              |
-            </span>
-            {`Registered office: ${site.office}`}
-          </p>
-        </div>
+        <p className="mx-auto max-w-7xl px-5 py-6 text-sm text-mist sm:px-8">
+          {`© ${new Date().getFullYear()} ${site.legalName}. All rights reserved.`}
+        </p>
       </div>
     </footer>
   )

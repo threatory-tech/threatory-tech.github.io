@@ -17,8 +17,8 @@ export default function Home() {
         <Cqsafe />
         <Services />
         <Approach />
-        <Clients />
         <CtaBand />
+        <Clients />
         <WhyContact />
       </main>
       <SiteFooter />

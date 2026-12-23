@@ -183,6 +183,7 @@ test('clients section shows each client logo and name before the contact section
     assert.ok(readFileSync(new URL(`../out/clients/${file}`, import.meta.url)).length > 500, `missing file ${file}`)
   }
   assert.ok(html.indexOf('id="clients"') < html.indexOf('id="contact"'), 'clients must come before contact')
+  assert.ok(html.indexOf('Find your weaknesses') < html.indexOf('id="clients"'), 'clients must come after the CTA band')
 })
 
 test('footer shows the registered company details', () => {
@@ -196,5 +197,9 @@ test('footer shows the registered company details', () => {
   ])
     assert.ok(t.includes(s), `footer missing ${s}`)
   assert.match(footer, /href="tel:\+919030431437"/)
+  const brand = footer.slice(0, footer.indexOf('Explore'))
+  for (const s of ['Threatory Technologies Private Limited', 'U62090TS2026PTC216373', 'Hyderabad, Telangana, India'])
+    assert.ok(brand.includes(s), `brand column missing ${s}`)
+  assert.equal(footer.split('U62090TS2026PTC216373').length - 1, 1, 'CIN should appear once in the footer')
   assert.ok(t.includes(`© ${new Date().getFullYear()} Threatory Technologies Private Limited`), 'copyright should use the legal name')
 })
