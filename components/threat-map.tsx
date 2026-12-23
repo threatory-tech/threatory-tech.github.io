@@ -10,9 +10,14 @@ type Node = {
   flaggedAt: number // ms timestamp when the sweep found it; 0 if not found this pass
 }
 
-const SIGNAL = [61, 224, 200]
-const ALERT = [255, 107, 74]
-const LINE = [120, 140, 180]
+// Colours come from the theme tokens in globals.css, so the map follows the palette.
+function themeRgb(name: string, fallback: number[]) {
+  const hex = getComputedStyle(document.documentElement).getPropertyValue(name).trim()
+  const m = /^#([0-9a-f]{6})$/i.exec(hex)
+  if (!m) return fallback
+  const n = parseInt(m[1], 16)
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255]
+}
 const SWEEP_MS = 7000
 const SECURE_AFTER_MS = 1400
 
@@ -25,7 +30,7 @@ function rng(seed: number) {
 
 /**
  * The hero's signature visual: a network of systems that a scan sweeps across.
- * Weak points flare orange when found, then settle to teal once secured.
+ * Weak points flare in the alert colour when found, then settle to the signal colour once secured.
  * Static frame under reduced motion; paused when off screen or the tab is hidden.
  */
 export function ThreatMap({ className }: { className?: string }) {
@@ -34,6 +39,9 @@ export function ThreatMap({ className }: { className?: string }) {
   useEffect(() => {
     const canvas = ref.current!
     const ctx = canvas.getContext('2d')!
+    const SIGNAL = themeRgb('--color-signal', [61, 224, 200])
+    const ALERT = themeRgb('--color-alert', [255, 107, 74])
+    const LINE = themeRgb('--color-mist', [120, 140, 180])
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let nodes: Node[] = []
     let edges: [number, number][] = []
@@ -103,11 +111,11 @@ export function ThreatMap({ className }: { className?: string }) {
 
       // Sweep beam
       const grad = ctx.createLinearGradient(sweepX - 160, 0, sweepX, 0)
-      grad.addColorStop(0, 'rgba(61,224,200,0)')
-      grad.addColorStop(1, 'rgba(61,224,200,0.07)')
+      grad.addColorStop(0, `rgba(${SIGNAL.join(',')},0)`)
+      grad.addColorStop(1, `rgba(${SIGNAL.join(',')},0.07)`)
       ctx.fillStyle = grad
       ctx.fillRect(sweepX - 160, 0, 160, h)
-      ctx.fillStyle = 'rgba(61,224,200,0.35)'
+      ctx.fillStyle = `rgba(${SIGNAL.join(',')},0.35)`
       ctx.fillRect(sweepX, 0, 1, h)
 
       for (const n of nodes) {

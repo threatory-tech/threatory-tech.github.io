@@ -1,14 +1,15 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-ink: #070b14;
-  --color-deep: #0c1322;
-  --color-raised: #111a2d;
-  --color-line: #1d2840;
-  --color-mist: #93a0b8;
-  --color-paper: #e9eef6;
-  --color-signal: #3de0c8;
-  --color-alert: #ff6b4a;
+  /* Navy & brass */
+  --color-ink: #0d1626;
+  --color-deep: #121d31;
+  --color-raised: #18253d;
+  --color-line: #253553;
+  --color-mist: #9aa6bb;
+  --color-paper: #f1ede4;
+  --color-signal: #d4a853;
+  --color-alert: #e5484d;
 
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;

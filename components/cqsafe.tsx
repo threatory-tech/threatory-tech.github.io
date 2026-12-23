@@ -27,7 +27,7 @@ const toneStyle: Record<Tone, string> = {
 
 function Panel({ step }: { step: CqsafeStep }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-line bg-deep shadow-[0_40px_120px_-40px_rgba(61,224,200,0.18)]">
+    <div className="overflow-hidden rounded-2xl border border-line bg-deep shadow-[0_40px_120px_-40px_color-mix(in_srgb,var(--color-signal)_18%,transparent)]">
       <div className="flex items-center justify-between border-b border-line px-5 py-3.5">
         <span className="font-display text-sm font-medium text-paper">CQSafe</span>
         <span className="text-sm text-mist">{step.title}</span>

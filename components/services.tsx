@@ -20,7 +20,7 @@ function ServicePanel({ service }: { service: Service }) {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-        style={{ background: 'radial-gradient(420px circle at var(--x) var(--y), rgba(61,224,200,0.08), transparent 65%)' }}
+        style={{ background: 'radial-gradient(420px circle at var(--x) var(--y), color-mix(in srgb, var(--color-signal) 8%, transparent), transparent 65%)' }}
       />
       <div className="relative flex flex-1 flex-col gap-8">
         <div>

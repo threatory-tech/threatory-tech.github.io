@@ -18,7 +18,7 @@ export function Hero() {
       <motion.div style={{ scale: mapScale, opacity: mapOpacity }} className="absolute inset-0 -z-10">
         <ThreatMap className="h-full w-full [mask-image:radial-gradient(ellipse_80%_75%_at_70%_45%,black_35%,transparent_80%)]" />
       </motion.div>
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_15%_30%,rgba(61,224,200,0.07),transparent_70%)]" />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_15%_30%,color-mix(in_srgb,var(--color-signal)_7%,transparent),transparent_70%)]" />
 
       <motion.div style={{ y: textY }} className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-5 pb-16 pt-32 sm:px-8">
         <h1 className="max-w-[20ch] text-[clamp(2.75rem,7vw,6.25rem)] font-semibold leading-[0.98] tracking-[-0.035em] text-paper">
