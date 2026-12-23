@@ -4,8 +4,7 @@ import { BrainCircuit, ClipboardCheck, Crosshair, FileCode2, GraduationCap, Shie
 export const site = {
   name: 'Threatory Technologies',
   short: 'Threatory',
-  // Placeholder until the real address is confirmed.
-  email: 'contact@threatory.com',
+  email: 'threatory@gmail.com',
   tagline: 'Security products and offensive security services.',
   description:
     'Threatory Technologies builds security products, including CQSafe for post-quantum readiness, and delivers penetration testing, red teaming, AI security, code review, compliance and security training.',
