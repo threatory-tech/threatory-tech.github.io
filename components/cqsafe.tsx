@@ -127,12 +127,7 @@ export function Cqsafe() {
       <div className="mx-auto max-w-7xl px-5 pt-24 sm:px-8 md:pt-32">
         <Reveal className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:items-end">
           <div>
-            <p className="flex items-center gap-3 font-display text-xl font-medium text-paper">
-              CQSafe
-              <span className="rounded-full border border-signal/40 px-2.5 py-0.5 font-sans text-[0.8rem] font-normal text-signal">
-                In development
-              </span>
-            </p>
+            <p className="font-display text-xl font-medium text-paper">CQSafe</p>
             <h2 className="mt-5 max-w-[18ch] text-[clamp(2.2rem,4.6vw,3.9rem)] font-semibold leading-[1.02] tracking-[-0.03em]">
               Protect your cryptography from quantum computers and AI.
             </h2>
