@@ -3,8 +3,12 @@ import { BrainCircuit, ClipboardCheck, Crosshair, FileCode2, GraduationCap, Shie
 
 export const site = {
   name: 'Threatory Technologies',
+  legalName: 'Threatory Technologies Private Limited',
   short: 'Threatory',
   email: 'threatory@gmail.com',
+  phone: { display: '+91 90304 31437', href: 'tel:+919030431437' },
+  cin: 'U62090TS2026PTC216373',
+  office: 'Hyderabad, Telangana, India',
   tagline: 'Security products and offensive security services.',
   description:
     'Threatory Technologies builds security products, including CQSafe, which protects cryptography against quantum and AI-driven attacks, and delivers penetration testing, red teaming, AI security, code review, compliance and security training.',
@@ -431,4 +435,5 @@ export const clients: Client[] = [
   { name: 'Condition Zebra', logo: '/clients/condition-zebra.png', width: 335, height: 90, displayHeight: 34 },
   { name: 'Bharatiya Vidya Bhavan', logo: '/clients/bharatiya-vidya-bhavan.png', width: 161, height: 160, displayHeight: 56 },
   { name: 'IIT Jammu', logo: '/clients/iit-jammu.png', width: 70, height: 82, displayHeight: 56 },
+  { name: 'WE HUB', logo: '/clients/we-hub.png', width: 238, height: 160, displayHeight: 46 },
 ]

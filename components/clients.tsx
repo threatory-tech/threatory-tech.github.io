@@ -14,7 +14,7 @@ export function Clients() {
 
         <Reveal className="clients relative">
           <span aria-hidden="true" className="clients-sweep pointer-events-none absolute -bottom-3 -top-3 w-px bg-signal opacity-0" />
-          <ul className="grid grid-cols-3 divide-x divide-line">
+          <ul className="grid grid-cols-2 gap-y-10 sm:grid-cols-4 sm:gap-y-0 sm:divide-x sm:divide-line">
             {clients.map((c, i) => (
               <li
                 key={c.name}

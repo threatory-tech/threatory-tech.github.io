@@ -176,10 +176,25 @@ test('clients section shows each client logo and name before the contact section
     ['Condition Zebra', 'condition-zebra.png'],
     ['Bharatiya Vidya Bhavan', 'bharatiya-vidya-bhavan.png'],
     ['IIT Jammu', 'iit-jammu.png'],
+    ['WE HUB', 'we-hub.png'],
   ]) {
     assert.match(section, new RegExp(`<img[^>]*alt="${name}"[^>]*src="/clients/${file}"|<img[^>]*src="/clients/${file}"[^>]*alt="${name}"`), `missing logo for ${name}`)
     assert.ok(section.replace(/<[^>]+>/g, ' ').includes(name), `missing name ${name}`)
     assert.ok(readFileSync(new URL(`../out/clients/${file}`, import.meta.url)).length > 500, `missing file ${file}`)
   }
   assert.ok(html.indexOf('id="clients"') < html.indexOf('id="contact"'), 'clients must come before contact')
+})
+
+test('footer shows the registered company details', () => {
+  const footer = html.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? ''
+  const t = footer.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
+  for (const s of [
+    'Threatory Technologies Private Limited',
+    'CIN: U62090TS2026PTC216373',
+    'Hyderabad, Telangana, India',
+    '+91 90304 31437',
+  ])
+    assert.ok(t.includes(s), `footer missing ${s}`)
+  assert.match(footer, /href="tel:\+919030431437"/)
+  assert.ok(t.includes(`© ${new Date().getFullYear()} Threatory Technologies Private Limited`), 'copyright should use the legal name')
 })

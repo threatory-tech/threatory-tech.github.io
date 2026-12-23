@@ -23,15 +23,31 @@ export function SiteFooter({ onHome = true }: { onHome?: boolean }) {
         </nav>
         <div>
           <h2 className="font-display text-sm font-medium text-paper">Get in touch</h2>
-          <a href={`mailto:${site.email}`} className="mt-4 inline-block text-mist transition-colors hover:text-signal">
-            {site.email}
-          </a>
+          <ul className="mt-4 space-y-2.5">
+            <li>
+              <a href={`mailto:${site.email}`} className="text-mist transition-colors hover:text-signal">
+                {site.email}
+              </a>
+            </li>
+            <li>
+              <a href={site.phone.href} className="text-mist transition-colors hover:text-signal">
+                {site.phone.display}
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
       <div className="border-t border-line">
-        <p className="mx-auto max-w-7xl px-5 py-6 text-sm text-mist sm:px-8">
-          {`© ${new Date().getFullYear()} ${site.name}. All rights reserved.`}
-        </p>
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-sm text-mist sm:px-8 md:flex-row md:justify-between md:gap-8">
+          <p>{`© ${new Date().getFullYear()} ${site.legalName}. All rights reserved.`}</p>
+          <p>
+            {`CIN: ${site.cin}`}
+            <span className="mx-2 text-line" aria-hidden="true">
+              |
+            </span>
+            {`Registered office: ${site.office}`}
+          </p>
+        </div>
       </div>
     </footer>
   )
