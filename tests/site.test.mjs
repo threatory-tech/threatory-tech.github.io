@@ -193,10 +193,10 @@ test('footer shows the registered company details', () => {
     'Threatory Technologies Private Limited',
     'CIN: U62090TS2026PTC216373',
     'Hyderabad, Telangana, India',
-    '+91 90304 31437',
+    '+91 80742 69101',
   ])
     assert.ok(t.includes(s), `footer missing ${s}`)
-  assert.match(footer, /href="tel:\+919030431437"/)
+  assert.match(footer, /href="tel:\+918074269101"/)
   const brand = footer.slice(0, footer.indexOf('Explore'))
   for (const s of ['Threatory Technologies Private Limited', 'U62090TS2026PTC216373', 'Hyderabad, Telangana, India'])
     assert.ok(brand.includes(s), `brand column missing ${s}`)
