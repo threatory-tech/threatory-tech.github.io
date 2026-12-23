@@ -5,7 +5,7 @@ export const site = {
   name: 'Threatory Technologies',
   legalName: 'Threatory Technologies Private Limited',
   short: 'Threatory',
-  email: 'threatory@gmail.com',
+  email: 'engagements@threatory.io',
   phone: { display: '+91 80742 69101', href: 'tel:+918074269101' },
   cin: 'U62090TS2026PTC216373',
   office: 'Hyderabad, Telangana, India',

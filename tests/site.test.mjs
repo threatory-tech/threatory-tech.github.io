@@ -28,7 +28,7 @@ test('hero contains the three highlight tile titles', () => {
 test('footer contains © current year and site email', () => {
   const footer = html.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? ''
   assert.ok(footer.includes(`© ${new Date().getFullYear()}`), 'missing year')
-  assert.ok(footer.includes('threatory@gmail.com'), 'missing email')
+  assert.ok(footer.includes('engagements@threatory.io'), 'missing email')
 })
 
 const serviceCount = (content.match(/^  \{\n    id: '/gm) ?? []).length
@@ -98,7 +98,7 @@ test('no demo placeholders or alert() in output', () => {
 
 test('contact form sends to the site email by mailto', () => {
   const section = html.match(/<section[^>]*id="contact"[\s\S]*?<\/section>/)?.[0] ?? ''
-  assert.match(section, /<form[^>]*action="mailto:threatory@gmail.com"/)
+  assert.match(section, /<form[^>]*action="mailto:engagements@threatory.io"/)
   for (const name of ['name', 'email', 'message']) assert.match(section, new RegExp(`name="${name}"`))
 })
 
