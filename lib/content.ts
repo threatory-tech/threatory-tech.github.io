@@ -423,3 +423,12 @@ export const reading: { title: string; intro: string; sources: Source[] }[] = [
     ],
   },
 ]
+
+export type Client = { name: string; logo: string; width: number; height: number; displayHeight: number }
+
+// Logos are white marks on transparency (see public/clients). displayHeight evens out the optical size.
+export const clients: Client[] = [
+  { name: 'Condition Zebra', logo: '/clients/condition-zebra.png', width: 335, height: 90, displayHeight: 34 },
+  { name: 'Bharatiya Vidya Bhavan', logo: '/clients/bharatiya-vidya-bhavan.png', width: 161, height: 160, displayHeight: 56 },
+  { name: 'IIT Jammu', logo: '/clients/iit-jammu.png', width: 70, height: 82, displayHeight: 56 },
+]
