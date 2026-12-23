@@ -25,7 +25,7 @@ export function CtaBand() {
           >
             Talk to us
           </a>
-          <p className="max-w-[44ch] text-ink/75">Book a penetration test, ask about training, or join the CQSafe early access list.</p>
+          <p className="max-w-[44ch] text-ink/75">Book a penetration test, ask about compliance or training, or join the CQSafe early access list.</p>
         </div>
       </div>
     </section>

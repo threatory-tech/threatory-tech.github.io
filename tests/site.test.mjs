@@ -20,7 +20,7 @@ test('header has nav links for each nav item', () => {
 })
 
 test('hero contains the three highlight tile titles', () => {
-  for (const t of ['Quantum-safe products', 'Offensive security', 'Security training']) {
+  for (const t of ['Quantum-safe products', 'Offensive security', 'Compliance and training']) {
     assert.ok(text.includes(t), `missing ${t}`)
   }
 })
@@ -39,9 +39,19 @@ test('every CQSafe step title appears', () => {
 })
 
 test('services panel count equals services.length', () => {
-  assert.ok(serviceCount >= 2, 'expected at least two services in content.ts')
+  assert.equal(serviceCount, 7, 'expected seven services in content.ts')
   assert.equal((html.match(/data-service="/g) ?? []).length, serviceCount)
-  for (const t of ['Penetration testing', 'Security training']) assert.ok(text.includes(t))
+  const section = html.match(/<section[^>]*id="services"[\s\S]*?<\/section>/)?.[0] ?? ''
+  for (const t of [
+    'Penetration testing',
+    'Red teaming',
+    'AI security',
+    'Source code review',
+    'SOC 2 compliance',
+    'ISO 27001',
+    'Security awareness training',
+  ])
+    assert.ok(section.includes(t), `missing service ${t}`)
 })
 
 test('every approach step title appears', () => {
