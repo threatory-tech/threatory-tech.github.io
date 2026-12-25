@@ -8,8 +8,6 @@ export const site = {
   email: 'engagements@threatory.io',
   // Google Apps Script web app that receives the contact form. See apps-script/README.md.
   formEndpoint: 'https://script.google.com/macros/s/AKfycbwD6sgbaL4CvA1o4uVQwzJiDTbclZTA9CB80mgv_nhCuQOvlcBH6ziERioJohLDTYHz/exec',
-  phone: { display: '+91 80742 69101', href: 'tel:+918074269101' },
-  cin: 'U62090TS2026PTC216373',
   office: 'Hyderabad, Telangana, India',
   tagline: 'Security products and offensive security services.',
   description:

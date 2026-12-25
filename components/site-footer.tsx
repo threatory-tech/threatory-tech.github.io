@@ -12,7 +12,6 @@ export function SiteFooter({ onHome = true }: { onHome?: boolean }) {
           </p>
           <p className="mt-4 max-w-[36ch] text-mist">{site.tagline}</p>
           <address className="mt-6 space-y-1 text-sm not-italic leading-relaxed text-mist">
-            <p>{`CIN: ${site.cin}`}</p>
             <p>{`Registered office: ${site.office}`}</p>
           </address>
         </div>
@@ -34,11 +33,6 @@ export function SiteFooter({ onHome = true }: { onHome?: boolean }) {
             <li>
               <a href={`mailto:${site.email}`} className="text-mist transition-colors hover:text-signal">
                 {site.email}
-              </a>
-            </li>
-            <li>
-              <a href={site.phone.href} className="text-mist transition-colors hover:text-signal">
-                {site.phone.display}
               </a>
             </li>
           </ul>

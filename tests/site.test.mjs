@@ -199,19 +199,17 @@ test('footer shows the registered company details', () => {
   const t = footer.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
   for (const s of [
     'Threatory Technologies Private Limited',
-    'CIN: U62090TS2026PTC216373',
     'Hyderabad, Telangana, India',
-    '+91 80742 69101',
   ])
     assert.ok(t.includes(s), `footer missing ${s}`)
-  assert.match(footer, /href="tel:\+918074269101"/)
+  assert.ok(!html.includes('U62090TS2026PTC216373') && !/CIN:/.test(t), 'CIN should not be shown')
+  assert.ok(!html.includes('80742') && !html.includes('tel:'), 'phone number should not be shown')
   const brand = footer.slice(0, footer.indexOf('Explore'))
-  for (const s of ['Threatory Technologies Private Limited', 'U62090TS2026PTC216373', 'Hyderabad, Telangana, India'])
+  for (const s of ['Threatory Technologies Private Limited', 'Hyderabad, Telangana, India'])
     assert.ok(brand.includes(s), `brand column missing ${s}`)
-  assert.equal(footer.split('U62090TS2026PTC216373').length - 1, 1, 'CIN should appear once in the footer')
   assert.ok(!/>\s*Threatory\s*</.test(brand), 'footer brand should not repeat the short Threatory wordmark')
   assert.match(brand, /<svg[\s\S]*?<\/svg>[\s\S]*?Threatory Technologies Private Limited/, 'legal name should sit beside the mark')
-  const order = ['Threatory Technologies Private Limited', 'Security products and offensive security services.', 'CIN:', 'Registered office:'].map((s) => brand.indexOf(s))
+  const order = ['Threatory Technologies Private Limited', 'Security products and offensive security services.', 'Registered office:'].map((s) => brand.indexOf(s))
   assert.deepEqual([...order].sort((a, b) => a - b), order, `brand column order wrong: ${order}`)
   assert.ok(t.includes(`© ${new Date().getFullYear()} Threatory Technologies Private Limited`), 'copyright should use the legal name')
 })

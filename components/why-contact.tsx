@@ -71,7 +71,7 @@ export function WhyContact() {
                 {status.name ? `Thanks, ${status.name}. We have your message.` : 'Thanks. We have your message.'}
               </h3>
               <p className="mt-3 max-w-[44ch] leading-relaxed text-mist">
-                {`Someone from our team will reply from ${site.email}. If it is urgent, call us on ${site.phone.display}.`}
+                {`Someone from our team will reply from ${site.email}.`}
               </p>
               <button
                 type="button"
