@@ -96,10 +96,30 @@ test('no demo placeholders or alert() in output', () => {
   assert.ok(!/\(Demo\)/.test(js))
 })
 
-test('contact form sends to the site email by mailto', () => {
+test('contact form posts to the Apps Script web app, not the mail app', () => {
   const section = html.match(/<section[^>]*id="contact"[\s\S]*?<\/section>/)?.[0] ?? ''
-  assert.match(section, /<form[^>]*action="mailto:engagements@threatory.io"/)
-  for (const name of ['name', 'email', 'message']) assert.match(section, new RegExp(`name="${name}"`))
+  const form = section.match(/<form[^>]*>/)?.[0] ?? ''
+  assert.match(form, /action="https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec"/)
+  assert.match(form, /method="post"/)
+  assert.ok(!/action="mailto:/.test(section), 'form must not use a mailto: action')
+  assert.ok(!/text\/plain/.test(form), 'form must not use text/plain encoding')
+  for (const name of ['name', 'email', 'company', 'message', 'website']) assert.match(section, new RegExp(`name="${name}"`))
+  assert.match(section, />Send message</)
+  assert.ok(section.includes('href="mailto:engagements@threatory.io"'), 'direct email link stays as a fallback')
+})
+
+test('contact form endpoint is the real deployment, not the placeholder', () => {
+  assert.ok(!html.includes('PENDING_DEPLOYMENT_ID'), 'put the Apps Script web app URL in site.formEndpoint')
+})
+
+test('contact form script handles success and failure', () => {
+  const js = readdirSync(new URL('../out/_next/static/chunks/', import.meta.url), { recursive: true })
+    .filter((f) => String(f).endsWith('.js'))
+    .map((f) => readFileSync(new URL(`../out/_next/static/chunks/${f}`, import.meta.url), 'utf8'))
+    .join('\n')
+  for (const s of ['_via', 'We have your message.', 'Your message was not sent.', 'Send another message'])
+    assert.ok(js.includes(s), `missing ${s}`)
+  assert.ok(!/location\.href\s*=\s*`mailto:/.test(js), 'must not open the mail app')
 })
 
 test('headings are not hidden by inline opacity:0', () => {
